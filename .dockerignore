@@ -1,0 +1,28 @@
+# Git version control directory
+.git
+
+# Docker files
+Dockerfile
+docker-compose.yml
+
+
+# Local data directories
+mongo-data/
+redis-data/
+
+# IDE and editor directories
+.idea/
+.vscode/
+
+# The generated docs folder (the Dockerfile generates this from scratch)
+docs/
+
+# The local compiled binary (the Dockerfile builds this from scratch)
+go-otp
+bin/
+
+# OS-specific files
+.DS_Store
+
+# Documentation and other non-essential files
+*.md

@@ -1,0 +1,45 @@
+services:
+  app:
+    build: .
+    container_name: go-otp-app
+    restart: on-failure
+    ports:
+      - "8080:8080"
+    env_file:
+      - .env
+    depends_on:
+      - mongo
+      - redis
+    networks:
+      - go-otp
+
+  mongo:
+    image: mongo:6.0
+    container_name: mongodb
+    restart: always
+    ports:
+      - "27017:27017"
+    environment:
+      MONGO_INITDB_ROOT_USERNAME: user
+      MONGO_INITDB_ROOT_PASSWORD: password
+    volumes:
+      - ./mongo-data:/data/db
+    networks:
+      - go-otp
+  redis:
+    image: redis:latest
+    container_name: redisdb
+    restart: always
+    ports:
+      - "6379:6379"
+    volumes:
+      - ./redis-data:/data
+    networks:
+      - go-otp
+
+volumes:
+  mongo-data:
+  redis-data:
+
+networks:
+  go-otp:

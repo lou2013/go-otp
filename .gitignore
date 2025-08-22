@@ -1,0 +1,33 @@
+# User-specific ignores from your list
+mongo-data/
+redis-data/
+.env
+docs/
+
+# Ignore everything inside the /configs directory, but not the directory itself.
+# A common pattern is to track a template file but ignore the local version.
+/configs/*
+!/configs/*.example
+
+# Go build artifacts and binaries
+*.out
+*.exe
+*.test
+bin/
+go-otp # Assuming 'go-otp' is your compiled binary name
+
+# Dependencies (Go modules make this less common, but good to have)
+vendor/
+
+# Log files
+*.log
+*.log.*
+
+# OS-specific files
+.DS_Store
+Thumbs.db
+
+# IDE and editor directories
+.idea/
+.vscode/
+*.swp
